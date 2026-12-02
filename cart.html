@@ -1,9 +1,20 @@
-<DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cart | Jubilee Coffee & Tea</title>
+  <!-- SEO -->
+  <title>Cart | Jubilee Coffee &amp; Tea</title>
+  <meta name="robots" content="noindex">
+  <!-- /SEO -->
+  <!-- Google tag -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W63V9VTL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- /Google tag -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/jct.css">
 
@@ -14,27 +25,23 @@
   <!-- Apple â€œAdd to Homeâ€ icon -->
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
 
-  <!-- Safari pinned-tab icon -->
-  <link rel="mask-icon" href="assets/icons/safari-pinned-tab.svg" color="#F5C16C">
 
-  <!-- PWA manifest -->
-  <link rel="manifest" href="site.webmanifest">
     
 </head>
 <body>
   <!-- NAVBAR -->
   <header>
     <div class="navbar">
-      <a href="jct.html" class="brand">
-              <img class="logo" src="assets/images/jct.png" alt="JCT Logo">
+      <a href="/" class="brand">
+              <img class="logo" src="assets/images/jct.webp" alt="JCT Logo">
         <span class="brand-name">Jubilee Coffee & Tea</span>
       </a>
       <nav id="mobile-nav">
-        <a href="coffee.html" class="nav-link">Coffee</a>
-        <a href="tea.html" class="nav-link">Tea</a>
-        <a href="merch.html" class="nav-link">Merch</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-        <a href="cart.html" class="nav-link cart-link active">
+        <a href="/coffee" class="nav-link">Coffee</a>
+        <a href="/tea" class="nav-link">Tea</a>
+        <a href="/merch" class="nav-link">Merch</a>
+        <a href="/contact" class="nav-link">Contact</a>
+        <a href="/cart" class="nav-link cart-link active">
           <i class="fas fa-shopping-cart"></i>
           Cart <span id="cart-count">0</span>
         </a>
@@ -64,15 +71,15 @@
           <h3>Your cart is empty</h3>
           <p>Add some Jubilee coffee, tea, or merchandise to get started!</p>
           <div class="empty-cart-actions">
-            <a href="coffee.html" class="continue-shopping-btn">
+            <a href="/coffee" class="continue-shopping-btn">
               <i class="fas fa-coffee"></i>
               Shop Coffee
             </a>
-            <a href="tea.html" class="continue-shopping-btn">
+            <a href="/tea" class="continue-shopping-btn">
               <i class="fas fa-leaf"></i>
               Shop Tea
             </a>
-            <a href="merch.html" class="continue-shopping-btn">
+            <a href="/merch" class="continue-shopping-btn">
               <i class="fas fa-tshirt"></i>
               Shop Merch
             </a>
@@ -111,7 +118,7 @@
           </div>
           
           <div class="continue-shopping">
-            <a href="coffee.html">â† Continue Shopping</a>
+            <a href="/coffee">â† Continue Shopping</a>
           </div>
         </div>
       </div>

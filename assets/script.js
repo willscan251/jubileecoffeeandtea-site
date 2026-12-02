@@ -4,7 +4,7 @@
 const SHOPIFY_CONFIG = {
   domain: 'jubileecoffeeandtea.myshopify.com',
   storefrontToken: '5ac9214b0b8fadc731882587fc8d34ad',
-  apiVersion: '2023-10'
+  apiVersion: '2026-10'
 };
 
 // ===== CART SYSTEM =====
@@ -677,6 +677,11 @@ function addToCart(button) {
   window.jctTrack?.('add_to_cart', {
     handle: item.handle, variantId: String(variantId), quantity: 1, value: price
   });
+  // Google Analytics gets the same moment, in its own ecommerce format.
+  window.gtag?.('event', 'add_to_cart', {
+    currency: 'USD', value: price,
+    items: [{ item_id: item.handle || String(variantId), item_name: fullName, price: price, quantity: 1 }]
+  });
 
   const originalText = button.innerHTML;
   button.innerHTML = '<i class="fas fa-check"></i> Added!';
@@ -1057,6 +1062,23 @@ function updateQuantity(index, change) {
   }
 }
 
+// Checkout lives on Shopify's domain. Google's cross-domain linker only adds
+// its _gl parameter to links a person clicks, so hand it a link to decorate.
+// If the Google tag isn't loaded the URL comes back unchanged.
+function withGoogleLinker(url) {
+  try {
+    const a = document.createElement('a');
+    a.href = url; a.style.display = 'none';
+    document.body.appendChild(a);
+    a.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+    const decorated = a.href;
+    a.remove();
+    return decorated;
+  } catch (e) {
+    return url;
+  }
+}
+
 function proceedToCheckout() {
   if (window.jubileeCart.items.length === 0) {
     showNotification('Your cart is empty!', 'warning');
@@ -1086,7 +1108,14 @@ function proceedToCheckout() {
       value: window.jubileeCart.total || null
     });
 
-    window.location.href = checkoutUrl;
+    window.gtag?.('event', 'begin_checkout', {
+      currency: 'USD', value: window.jubileeCart.total || undefined,
+      items: window.jubileeCart.items.map(i => ({
+        item_id: i.handle || String(i.variantId), item_name: i.name, price: i.price, quantity: i.quantity
+      }))
+    });
+
+    window.location.href = withGoogleLinker(checkoutUrl);
   } catch (error) {
     showNotification('Checkout error. Please try again or contact us.', 'error');
   }
@@ -1317,6 +1346,7 @@ function initNewsletterBanner() {
       
       document.body.appendChild(hiddenForm);
       hiddenForm.submit();
+      window.gtag?.('event', 'sign_up', { method: 'newsletter' });
       
       // After a short delay, flip to thank you and clean up
       setTimeout(function() {

@@ -1,17 +1,27 @@
-<DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thank You | Jubilee Coffee & Tea</title>
-  <meta name="description" content="Thank you for contacting Jubilee Coffee & Tea. We'll be in touch soon!">
+  <!-- SEO -->
+  <title>Thank You | Jubilee Coffee &amp; Tea</title>
+  <meta name="description" content="Thank you for contacting Jubilee Coffee &amp; Tea. We">
+  <meta name="robots" content="noindex">
+  <!-- /SEO -->
+  <!-- Google tag -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W63V9VTL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('event', 'generate_lead', { form_name: 'contact' });
+  </script>
+  <!-- /Google tag -->
   
   <!-- Standard favicons -->
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
-  <link rel="mask-icon" href="/assets/icons/safari-pinned-tab.svg" color="#F5C16C">
-  <link rel="manifest" href="/site.webmanifest">
 
   <!-- External Resources -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
@@ -21,16 +31,16 @@
   <!-- NAVBAR -->
   <header>
     <div class="navbar">
-      <a href="/jct.html" class="brand">
-        <img class="logo" src="/assets/images/jct.png" alt="JCT Logo">
+      <a href="/" class="brand">
+        <img class="logo" src="/assets/images/jct.webp" alt="JCT Logo">
         <span class="brand-name">Jubilee Coffee & Tea</span>
       </a>
       <nav id="mobile-nav">
-        <a href="/coffee.html" class="nav-link">Coffee</a>
-        <a href="/tea.html" class="nav-link">Tea</a>
-        <a href="/merch.html" class="nav-link">Merch</a>
-        <a href="/contact.html" class="nav-link">Contact</a>
-        <a href="/cart.html" class="nav-link cart-link">
+        <a href="/coffee" class="nav-link">Coffee</a>
+        <a href="/tea" class="nav-link">Tea</a>
+        <a href="/merch" class="nav-link">Merch</a>
+        <a href="/contact" class="nav-link">Contact</a>
+        <a href="/cart" class="nav-link cart-link">
           <i class="fas fa-shopping-cart"></i>
           Cart <span id="cart-count">0</span>
         </a>
@@ -61,15 +71,15 @@
       <p>Our team will review your message and get back to you within 24 hours. In the meantime, feel free to explore our coffee and tea collections or follow us on social media for the latest updates.</p>
       
       <div class="thank-you-actions">
-        <a href="/jct.html" class="thank-you-button primary">
+        <a href="/" class="thank-you-button primary">
           <i class="fas fa-home"></i>
           Back to Home
         </a>
-        <a href="/coffee.html" class="thank-you-button">
+        <a href="/coffee" class="thank-you-button">
           <i class="fas fa-coffee"></i>
           Shop Coffee
         </a>
-        <a href="/tea.html" class="thank-you-button">
+        <a href="/tea" class="thank-you-button">
           <i class="fas fa-leaf"></i>
           Shop Tea
         </a>
